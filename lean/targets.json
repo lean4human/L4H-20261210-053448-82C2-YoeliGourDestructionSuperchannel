@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053448-82C2-YoeliGourDestructionSuperchannel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be arbitrary nonzero finite-dimensional complex Hilbert spaces. Write $\\mathcal L(A)$ and $\\mathcal L(B)$ for their matrix algebras. Let $\\Delta_A$ and $\\Delta_B$ be idempotent quantum channels on the respective algebras, each fixing at least one full-rank density matrix.\n\nDoes there always exist a deterministic superchannel $\\Theta$ on the complex vector space of linear maps $\\mathcal L(A)\\to\\mathcal L(B)$, satisfying $\\Theta\\circ\\Theta=\\Theta$ on that space, such that for every quantum channel $N\\colon\\mathcal L(A)\\to\\mathcal L(B)$\n$$\n\\Theta(N)=N\\quad\\Longleftrightarrow\\quad N\\circ\\Delta_A=\\Delta_B\\circ N\\,?\n$$",
+          "title": "Yoeli–Gour question on superchannel fixed points of destruction-covariant channels",
+          "value": "The question asks whether the admissible dynamics of instability theory can be selected exactly by a physical idempotent operation on channels."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 为任意非零有限维复希尔伯特空间，记其矩阵代数为 $\\mathcal L(A)$ 和 $\\mathcal L(B)$。设 $\\Delta_A$ 和 $\\Delta_B$ 分别是各自代数上的幂等量子信道，且各自至少固定一个满秩密度矩阵。\n\n在从 $\\mathcal L(A)$ 到 $\\mathcal L(B)$ 的复线性映射空间上，是否总存在一个确定性超信道 $\\Theta$，在整个空间上满足 $\\Theta\\circ\\Theta=\\Theta$，使得对每个量子信道 $N\\colon\\mathcal L(A)\\to\\mathcal L(B)$ 都有\n$$\n\\Theta(N)=N\\quad\\Longleftrightarrow\\quad N\\circ\\Delta_A=\\Delta_B\\circ N\\,?\n$$",
+          "title": "Yoeli–Gour 关于破坏协变信道能否恰为超信道不动点的问题",
+          "value": "这个问题考察能否用一个物理可实现的幂等超信道，恰好选出不稳定性理论中的自由动力学。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Goni Yoeli",
+          "Gilad Gour"
+        ],
+        "locator": "Open directions, printed and PDF p. 5, left column, in the continuation of the paragraph after Eq. (29) on p. 4. “Moreover, a key open question is whether destruction-covariant channels themselves arise as fixed points of an idempotent superchannel.”",
+        "path": "README.md",
+        "prior_credit": "Yoeli and Gour posed the question in arXiv:2602.18323v1. The TrureTuring team formalized a counterexample with complete dephasing on the input and output qutrits in the cited fixed Lean declaration.",
+        "revision": "3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
+        "sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193"
+      },
+      "state": "preparing",
+      "target_digest": "733eeaad603e581f2979238fb8f2a6f81c182518bb9e9bd3a45136dabb8fde17"
+    }
+  }
 }
