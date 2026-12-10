@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is permitted for either side. The positive guards exclude empty system dimensions.",
+      "clause": "systems",
+      "conclusion": "For each pair of matrix algebras the destruction channels, candidate superchannel and tested channels have the matching types.",
+      "definitions": "An orthonormal basis identifies each finite complex operator algebra with square matrices indexed by Fin of its dimension.",
+      "dependencies": "MatrixMap is the complex-linear map between the full operator algebras. The construction is available for each Fin index.",
+      "hypotheses": "Each dimension is strictly positive. There is no equality assumption relating the input and output dimensions.",
+      "nonvacuity": "The dimension guards admit dimensions such as one and three. The identity channel makes each system admissible.",
+      "quantifiers": "The positive natural dimensions a and b are universally chosen, independently and before either destruction channel.",
+      "scope_and_credit": "Yoeli and Gour specify finite-dimensional static systems in Framework on page 1. The Fin presentation chooses orthonormal coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity extension with auxiliary dimension one tests ordinary positivity. Zero-size auxiliary tests add a trivial condition.",
+      "clause": "channel",
+      "conclusion": "Only maps satisfying CPTP qualify as channels in the fixed-point equivalence, as in the paper.",
+      "definitions": "IsChannel combines IsCP and trace preservation. IsCP applies an identity extension to positive-semidefinite matrices.",
+      "dependencies": "IsCP uses kron and matrix-unit transport. Its trace predicate uses Matrix.trace on the source and destination algebras.",
+      "hypotheses": "The channel condition includes complete positivity and trace preservation for N and for the destruction channels.",
+      "nonvacuity": "Identity channels and state preparation by replacement give CPTP maps in the positive-dimensional setting.",
+      "quantifiers": "Every channel test applies to a complex-linear matrix map. Trace equality is checked for every input matrix, and CP for every auxiliary size.",
+      "scope_and_credit": "Appendix A specifies the paper’s CPTP convention. The auxiliary-size formulation implements complete positivity in finite dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct destruction mechanisms and unequal dimensions are allowed. Identity and complete dephasing are admissible examples.",
+      "clause": "destruction",
+      "conclusion": "For each pair passing the separate admissibility tests the target asks for a superchannel on the maps between them.",
+      "definitions": "IsDestruction conjoins the channel predicate, composition idempotence, and existence of a full-rank fixed density matrix.",
+      "dependencies": "The admissibility definition uses IsChannel and the composition of matrix endomorphisms, with the fixed-state conditions in the same predicate.",
+      "hypotheses": "Both destruction maps must be CPTP, idempotent and admit a full-rank fixed state on their own matrix algebra.",
+      "nonvacuity": "The normalized identity is fixed by the identity and by complete dephasing in each positive dimension.",
+      "quantifiers": "The assertion ranges over two independently chosen endomorphisms. Each IsDestruction premise is tested before choosing Theta.",
+      "scope_and_credit": "Page 1 attributes the admissible-system framework to Yoeli and Gour. Equation (1) uses the resulting two given destruction channels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The state has strictly positive spectrum and trace one. A singular density matrix alone cannot witness this clause.",
+      "clause": "faithful-fixed-state",
+      "conclusion": "The fixed-state condition certifies each destruction channel as a permissible input to the source question.",
+      "definitions": "For a finite complex matrix, Matrix.PosDef expresses strictly positive eigenvalues for the Hermitian matrix, and trace one normalizes it.",
+      "dependencies": "The witness uses Mathlib matrix positive definiteness and the ordinary matrix trace on the relevant Fin dimension.",
+      "hypotheses": "The witness is fixed by the given destruction channel, as expressed by Delta rho equals rho.",
+      "nonvacuity": "The normalized identity witnesses this condition for the identity channel and for complete dephasing.",
+      "quantifiers": "Each premise supplies an existential state on its own system, with the same state witnessing positivity, normalization and fixation.",
+      "scope_and_credit": "The full-rank fixed-state assumption appears in Framework on page 1 and is recalled in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary dimensions may differ. Tests at auxiliary dimension zero are trivial, and the unamplified condition is stated explicitly.",
+      "clause": "deterministic-superchannel",
+      "conclusion": "These tests require the selector of fixed channels to be a deterministic superchannel on the full complex map space.",
+      "definitions": "The supermap is complex-linear. Complete CP preservation is tested on composite matrix maps using the tensor of Theta with the auxiliary identity.",
+      "dependencies": "kronLift transports tensor products using matrix-unit bases. The full-space predicate follows the Daly convention recorded in the parallel Daly entry.",
+      "hypotheses": "Both the ordinary and the auxiliary CP conditions apply. Every trace-preserving input map is sent to a trace-preserving map.",
+      "nonvacuity": "The identity supermap preserves both CP and trace preservation for any pair of finite systems.",
+      "quantifiers": "Theta is existentially chosen after the system pair. Its preservation tests range over all linear maps and all auxiliary input and output dimensions.",
+      "scope_and_credit": "The paper invokes physical superchannels and cites references 87 through 89. Its Equation (29) is a separate example of a destruction superchannel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation is typed even when the system dimensions differ. It applies on nonchannel inputs as an equality of linear maps.",
+      "clause": "global-idempotence",
+      "conclusion": "Applying the superchannel twice agrees with applying it once on every complex-linear matrix map of the given type.",
+      "definitions": "Theta.comp Theta is composition of a linear supermap with itself, and equality is taken in the full linear endomorphism space.",
+      "dependencies": "The matrix-map spaces and Lean LinearMap.comp make the equality definable independently of the channel predicate.",
+      "hypotheses": "The chosen supermap has the same matrix-map domain and codomain so both compositions have the required type.",
+      "nonvacuity": "The identity supermap satisfies the idempotence and deterministic superchannel conditions on any of these map spaces.",
+      "quantifiers": "Idempotence is a condition on the existentially chosen Theta, imposed before the universal channel test.",
+      "scope_and_credit": "The word idempotent in the original p. 5 question specifies the physical selector whose existence the affirmative claim asks for.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The biconditional concerns only CPTP maps. The affirmative assertion tests the full channel set even when the two system dimensions differ.",
+      "clause": "exact-fixed-channel-set",
+      "conclusion": "Every fixed CPTP channel is covariant, and every covariant CPTP channel is fixed. This is the affirmative universal claim.",
+      "definitions": "Theta N equals N expresses fixation. N.comp DeltaA equals DeltaB.comp N expresses destruction covariance in the order of Equation (1).",
+      "dependencies": "Lean uses equality of whole maps on each side, LinearMap.comp for Equation (1), and IsChannel for the domain of the equivalence.",
+      "hypotheses": "The equivalence is tested under the CPTP condition on N and under the earlier admissibility assumptions on the system pair.",
+      "nonvacuity": "Replacement by a fixed output state is covariant because the input destruction preserves trace and the output destruction fixes that state.",
+      "quantifiers": "For the one chosen Theta, every matrix map N is tested under the IsChannel premise. The biconditional holds uniformly for all such N.",
+      "scope_and_credit": "Yoeli and Gour posed the exact fixed-point question in v1. TrureTuring’s fixed result refutes this universal assertion with two qutrit dephasers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "229d2b32eb7e795e7afd5d5afbe831dafc8a0c1a1188c64c4968a5bc66a9cebf",
+  "repository": "lean4human/L4H-20261210-053448-82C2-YoeliGourDestructionSuperchannel",
+  "reviewer_operation": "site-review-DG08zA0Sim98HI1-8lj1dwmEgDrn2GRv6RpLPsIyeKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README question and assumptions account for both independent positive-dimensional systems, the two admissible CPTP idempotent destruction maps and their full-rank fixed states, deterministic superchannelhood on the full map space, global idempotence, and the exact fixed-point equivalence for every CPTP channel. Page 1 supplies the system hypotheses and Eq. (1), Appendix A supplies CPTP, and the page 4–5 transition supplies the superchannel setting and the question. Equation (29) gives a different selector in the same discussion. The affine, restricted-operation, dynamical and GPT directions have their own scopes.",
+  "source_digest": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193",
+  "target_id": "proposition"
+}
