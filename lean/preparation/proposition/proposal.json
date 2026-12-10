@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be arbitrary nonzero finite-dimensional complex Hilbert spaces. Write $\\mathcal L(A)$ and $\\mathcal L(B)$ for their matrix algebras.",
+      "id": "systems",
+      "lean_fragment": "  ∀ a : ℕ, 0 < a → ∀ b : ℕ, 0 < b →\n    ∀ ΔA : MatrixMap (Fin a) (Fin a),\n      ∀ ΔB : MatrixMap (Fin b) (Fin b),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is complex-linear, completely positive and trace preserving.",
+      "id": "channel",
+      "lean_fragment": "def YoeliGour.IsChannel {a b : ℕ} (N : MatrixMap (Fin a) (Fin b)) : Prop :=\n  YoeliGour.IsCP N ∧ ∀ X, (N X).trace = X.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Delta_A$ and $\\Delta_B$ be idempotent quantum channels on the respective algebras, each fixing at least one full-rank density matrix.",
+      "id": "destruction",
+      "lean_fragment": "def YoeliGour.IsDestruction {d : ℕ} (Δ : MatrixMap (Fin d) (Fin d)) : Prop :=\n  YoeliGour.IsChannel Δ ∧ Δ.comp Δ = Δ ∧\n    ∃ ρ : Matrix (Fin d) (Fin d) ℂ,\n      ρ.PosDef ∧ Matrix.trace ρ = 1 ∧ Δ ρ = ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A full-rank density matrix is positive definite with trace one.",
+      "id": "faithful-fixed-state",
+      "lean_fragment": "    ∃ ρ : Matrix (Fin d) (Fin d) ℂ,\n      ρ.PosDef ∧ Matrix.trace ρ = 1 ∧ Δ ρ = ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A deterministic superchannel is complex-linear, preserves complete positivity both alone and when tensored with the identity supermap on an arbitrary finite-dimensional auxiliary space of matrix maps, and sends trace-preserving maps to trace-preserving maps.",
+      "id": "deterministic-superchannel",
+      "lean_fragment": "def YoeliGour.IsQuantumSuperchannel {a b : ℕ}\n    (Θ : MatrixMap (Fin a) (Fin b) →ₗ[ℂ] MatrixMap (Fin a) (Fin b)) : Prop :=\n  (∀ φ : MatrixMap (Fin a) (Fin b), YoeliGour.IsCP φ → YoeliGour.IsCP (Θ φ)) ∧\n  (∀ d r : ℕ, ∀ t : MatrixMap (Fin a) (Fin b) ⊗[ℂ] MatrixMap (Fin d) (Fin r),\n    YoeliGour.IsCP (YoeliGour.kronLift t) →\n      YoeliGour.IsCP (YoeliGour.kronLift (TensorProduct.map Θ LinearMap.id t))) ∧\n  ∀ φ : MatrixMap (Fin a) (Fin b), (∀ X, (φ X).trace = X.trace) →\n    ∀ X, (Θ φ X).trace = X.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $\\Theta\\circ\\Theta=\\Theta$ on that space",
+      "id": "global-idempotence",
+      "lean_fragment": "          ∃ Θ : MatrixMap (Fin a) (Fin b) →ₗ[ℂ] MatrixMap (Fin a) (Fin b),\n            YoeliGour.IsQuantumSuperchannel Θ ∧ Θ.comp Θ = Θ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there always exist a deterministic superchannel $\\Theta$ on the complex vector space of linear maps $\\mathcal L(A)\\to\\mathcal L(B)$, satisfying $\\Theta\\circ\\Theta=\\Theta$ on that space, such that for every quantum channel $N\\colon\\mathcal L(A)\\to\\mathcal L(B)$\n$$\n\\Theta(N)=N\\quad\\Longleftrightarrow\\quad N\\circ\\Delta_A=\\Delta_B\\circ N\\,?\n$$",
+      "id": "exact-fixed-channel-set",
+      "lean_fragment": "              ∀ N : MatrixMap (Fin a) (Fin b),\n                YoeliGour.IsChannel N → (Θ N = N ↔ N.comp ΔA = ΔB.comp N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
+  "reading": {
+    "en": {
+      "contribution": "The target states the universal affirmative assertion with independent admissible input and output systems and a biconditional over all CPTP maps. It distinguishes the open question on page 5 from the example of Equation (29).",
+      "credit": "Goni Yoeli and Gilad Gour posed the question in arXiv:2602.18323v1, page 5. The cited TrureTuring result supplies a later formal refutation by complete dephasing on two qutrit systems.",
+      "motivation": "The instability framework defines free transformations by compatibility with the destruction dynamics of the two systems. Yoeli and Gour ask whether a deterministic idempotent superchannel can select exactly those channels as its fixed points.",
+      "statement": "Let $A$ and $B$ be arbitrary nonzero finite-dimensional complex Hilbert spaces. Write $\\mathcal L(A)$ and $\\mathcal L(B)$ for their matrix algebras. Let $\\Delta_A$ and $\\Delta_B$ be idempotent quantum channels on the respective algebras, each fixing at least one full-rank density matrix.\n\nDoes there always exist a deterministic superchannel $\\Theta$ on the complex vector space of linear maps $\\mathcal L(A)\\to\\mathcal L(B)$, satisfying $\\Theta\\circ\\Theta=\\Theta$ on that space, such that for every quantum channel $N\\colon\\mathcal L(A)\\to\\mathcal L(B)$\n$$\n\\Theta(N)=N\\quad\\Longleftrightarrow\\quad N\\circ\\Delta_A=\\Delta_B\\circ N\\,?\n$$",
+      "title": "Yoeli–Gour question on superchannel fixed points of destruction-covariant channels"
+    },
+    "zh": {
+      "contribution": "目标固定肯定方向，分别量化两个允许的有限维系统，对每个完全正保迹信道陈述不动点与破坏协变的充要条件。第 4 页式 (29) 给出另一种破坏超信道构造。",
+      "credit": "原问题由 Goni Yoeli 和 Gilad Gour 在 arXiv:2602.18323v1 第 5 页提出。所引 TrureTuring 定理用两侧三维系统的完全去相位给出形式化否证。",
+      "motivation": "不稳定性理论用信道与两侧破坏动力学的协变性刻画自由变换。Yoeli 与 Gour 询问能否由一个确定性幂等超信道恰好选出这些信道作为不动点。",
+      "statement": "设 $A$ 和 $B$ 为任意非零有限维复希尔伯特空间，记其矩阵代数为 $\\mathcal L(A)$ 和 $\\mathcal L(B)$。设 $\\Delta_A$ 和 $\\Delta_B$ 分别是各自代数上的幂等量子信道，且各自至少固定一个满秩密度矩阵。\n\n在从 $\\mathcal L(A)$ 到 $\\mathcal L(B)$ 的复线性映射空间上，是否总存在一个确定性超信道 $\\Theta$，在整个空间上满足 $\\Theta\\circ\\Theta=\\Theta$，使得对每个量子信道 $N\\colon\\mathcal L(A)\\to\\mathcal L(B)$ 都有\n$$\n\\Theta(N)=N\\quad\\Longleftrightarrow\\quad N\\circ\\Delta_A=\\Delta_B\\circ N\\,?\n$$",
+      "title": "Yoeli–Gour 关于破坏协变信道能否恰为超信道不动点的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053448-82C2-YoeliGourDestructionSuperchannel",
+  "review_scope": {
+    "boundary_cases": "Dimension one is included, as are unequal positive dimensions. Auxiliary size zero gives trivial positivity tests. State witnesses are positive definite and have trace one.",
+    "correspondence": {
+      "conclusion": "Each admissible pair is asserted to admit a deterministic superchannel idempotent on the entire map space. Its fixed CPTP channels are exactly the channels satisfying Equation (1).",
+      "correspondence": "The matrix algebras use orthonormal coordinates indexed by Fin. Composition is read right to left in Equation (1). The Lean iff has the two directions required for equality of the CPTP fixed set.",
+      "definitions": "Framework on page 1 and Appendix A on page 8 supply the finite systems, admissible destruction channels and CPTP convention. The full matrix-map space carries the physical deterministic superchannel.",
+      "hypotheses": "Both systems have positive finite dimension. Each specified destruction channel is CPTP and idempotent, and admits its own positive definite trace-one fixed state.",
+      "reviewer": "site-review-DG08zA0Sim98HI1-8lj1dwmEgDrn2GRv6RpLPsIyeKM",
+      "scope": "This is the affirmative form of the unnumbered v1 question on page 5. The formulation admits distinct systems and destruction channels, and concerns CPTP fixed points within the full space of linear maps.",
+      "source_statement": "The unnumbered question in Open directions on page 5 asks whether the destruction-covariant channels are the fixed points of an idempotent superchannel."
+    },
+    "dependencies": "The frozen Lean target uses only Mathlib. Matrix-unit transport realizes tensor extensions, and positive semidefiniteness after identity extension defines complete positivity. The separate proof candidate cites a fixed TrureTuring revision.",
+    "domains": "Input and output are independently positive finite-dimensional complex systems. Auxiliary matrix-map spaces may have distinct input and output dimensions.",
+    "nonvacuity": "Identity destruction is admissible in all positive dimensions. For any admissible pair, replacement by a fixed state on the output is a covariant channel.",
+    "preparer": "site-publication-3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
+    "reviewer": "site-review-DG08zA0Sim98HI1-8lj1dwmEgDrn2GRv6RpLPsIyeKM",
+    "source_sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193",
+    "target_digest": "733eeaad603e581f2979238fb8f2a6f81c182518bb9e9bd3a45136dabb8fde17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Goni Yoeli",
+      "Gilad Gour"
+    ],
+    "locator": "Open directions, printed and PDF p. 5, left column, in the continuation of the paragraph after Eq. (29) on p. 4. “Moreover, a key open question is whether destruction-covariant channels themselves arise as fixed points of an idempotent superchannel.”",
+    "path": "README.md",
+    "prior_credit": "Yoeli and Gour posed the question in arXiv:2602.18323v1. The TrureTuring team formalized a counterexample with complete dephasing on the input and output qutrits in the cited fixed Lean declaration.",
+    "revision": "3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
+    "sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193"
+  },
+  "source_digest": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193",
+  "sources": {
+    "README.md": {
+      "sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped TensorProduct ComplexOrder MatrixOrder\n\nabbrev YoeliGour.MatrixMap (A B : Type*) :=\n  Matrix A A ℂ →ₗ[ℂ] Matrix B B ℂ\n\nopen YoeliGour (MatrixMap)\n\n/-- Convert the tensor basis of matrix units to matrix units indexed by pairs. -/\nprivate noncomputable def YoeliGour.kronTransport (A B C D : Type*)\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [DecidableEq C] [Fintype D] :\n    ((Matrix A A ℂ ⊗[ℂ] Matrix C C ℂ) →ₗ[ℂ] (Matrix B B ℂ ⊗[ℂ] Matrix D D ℂ)) →ₗ[ℂ]\n      MatrixMap (A × C) (B × D) :=\n  (Matrix.toLin (Matrix.stdBasis ℂ (A × C) (A × C))\n    (Matrix.stdBasis ℂ (B × D) (B × D))).toLinearMap ∘ₗ\n    (Matrix.reindexLinearEquiv ℂ ℂ (Equiv.prodProdProdComm B B D D)\n      (Equiv.prodProdProdComm A A C C)).toLinearMap ∘ₗ\n    (LinearMap.toMatrix\n      (Module.Basis.tensorProduct (Matrix.stdBasis ℂ A A) (Matrix.stdBasis ℂ C C))\n      (Module.Basis.tensorProduct (Matrix.stdBasis ℂ B B) (Matrix.stdBasis ℂ D D))).toLinearMap\n\nnoncomputable def YoeliGour.kron {A B C D : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [DecidableEq C] [Fintype D]\n    (φ : MatrixMap A B) (ψ : MatrixMap C D) : MatrixMap (A × C) (B × D) :=\n  YoeliGour.kronTransport A B C D (TensorProduct.map φ ψ)\n\nprivate noncomputable def YoeliGour.kronBilin {A B C D : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [DecidableEq C] [Fintype D] :\n    MatrixMap A B →ₗ[ℂ] MatrixMap C D →ₗ[ℂ] MatrixMap (A × C) (B × D) :=\n  LinearMap.mk₂ ℂ YoeliGour.kron\n    (fun φ₁ φ₂ ψ => by simp only [YoeliGour.kron, TensorProduct.map_add_left, map_add])\n    (fun c φ ψ => by simp only [YoeliGour.kron, TensorProduct.map_smul_left, map_smul])\n    (fun φ ψ₁ ψ₂ => by simp only [YoeliGour.kron, TensorProduct.map_add_right, map_add])\n    (fun c φ ψ => by simp only [YoeliGour.kron, TensorProduct.map_smul_right, map_smul])\n\n/-- Realize a tensor of matrix maps as a map on the composite systems. -/\nnoncomputable def YoeliGour.kronLift {A B C D : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [Fintype C] [DecidableEq C] [Fintype D] :\n    MatrixMap A B ⊗[ℂ] MatrixMap C D →ₗ[ℂ] MatrixMap (A × C) (B × D) :=\n  TensorProduct.lift YoeliGour.kronBilin\n\n/-- Complete positivity tests positivity after tensoring with every auxiliary identity. -/\ndef YoeliGour.IsCP {A B : Type*} [Fintype A] [DecidableEq A] [Fintype B]\n    (φ : MatrixMap A B) : Prop :=\n  ∀ n : ℕ, ∀ ⦃X : Matrix (A × Fin n) (A × Fin n) ℂ⦄,\n    X.PosSemidef →\n      (YoeliGour.kron φ (LinearMap.id : MatrixMap (Fin n) (Fin n)) X).PosSemidef\n\ndef YoeliGour.IsChannel {a b : ℕ} (N : MatrixMap (Fin a) (Fin b)) : Prop :=\n  YoeliGour.IsCP N ∧ ∀ X, (N X).trace = X.trace\n\ndef YoeliGour.IsDestruction {d : ℕ} (Δ : MatrixMap (Fin d) (Fin d)) : Prop :=\n  YoeliGour.IsChannel Δ ∧ Δ.comp Δ = Δ ∧\n    ∃ ρ : Matrix (Fin d) (Fin d) ℂ,\n      ρ.PosDef ∧ Matrix.trace ρ = 1 ∧ Δ ρ = ρ\n\n/-- A deterministic superchannel on the full space of linear maps. -/\ndef YoeliGour.IsQuantumSuperchannel {a b : ℕ}\n    (Θ : MatrixMap (Fin a) (Fin b) →ₗ[ℂ] MatrixMap (Fin a) (Fin b)) : Prop :=\n  (∀ φ : MatrixMap (Fin a) (Fin b), YoeliGour.IsCP φ → YoeliGour.IsCP (Θ φ)) ∧\n  (∀ d r : ℕ, ∀ t : MatrixMap (Fin a) (Fin b) ⊗[ℂ] MatrixMap (Fin d) (Fin r),\n    YoeliGour.IsCP (YoeliGour.kronLift t) →\n      YoeliGour.IsCP (YoeliGour.kronLift (TensorProduct.map Θ LinearMap.id t))) ∧\n  ∀ φ : MatrixMap (Fin a) (Fin b), (∀ X, (φ X).trace = X.trace) →\n    ∀ X, (Θ φ X).trace = X.trace\n\n/-- Yoeli and Gour, arXiv:2602.18323v1, Open directions, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ, 0 < a → ∀ b : ℕ, 0 < b →\n    ∀ ΔA : MatrixMap (Fin a) (Fin a),\n      ∀ ΔB : MatrixMap (Fin b) (Fin b),\n        YoeliGour.IsDestruction ΔA → YoeliGour.IsDestruction ΔB →\n          ∃ Θ : MatrixMap (Fin a) (Fin b) →ₗ[ℂ] MatrixMap (Fin a) (Fin b),\n            YoeliGour.IsQuantumSuperchannel Θ ∧ Θ.comp Θ = Θ ∧\n              ∀ N : MatrixMap (Fin a) (Fin b),\n                YoeliGour.IsChannel N → (Θ N = N ↔ N.comp ΔA = ΔB.comp N)\n",
+    "state": "preparing",
+    "target_digest": "733eeaad603e581f2979238fb8f2a6f81c182518bb9e9bd3a45136dabb8fde17"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题考察能否用一个物理可实现的幂等超信道，恰好选出不稳定性理论中的自由动力学。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included, as are unequal positive dimensions. Auxiliary size zero gives trivial positivity tests. State witnesses are positive definite and have trace one.",
+        "correspondence": {
+          "conclusion": "Each admissible pair is asserted to admit a deterministic superchannel idempotent on the entire map space. Its fixed CPTP channels are exactly the channels satisfying Equation (1).",
+          "correspondence": "The matrix algebras use orthonormal coordinates indexed by Fin. Composition is read right to left in Equation (1). The Lean iff has the two directions required for equality of the CPTP fixed set.",
+          "definitions": "Framework on page 1 and Appendix A on page 8 supply the finite systems, admissible destruction channels and CPTP convention. The full matrix-map space carries the physical deterministic superchannel.",
+          "hypotheses": "Both systems have positive finite dimension. Each specified destruction channel is CPTP and idempotent, and admits its own positive definite trace-one fixed state.",
+          "reviewer": "site-review-DG08zA0Sim98HI1-8lj1dwmEgDrn2GRv6RpLPsIyeKM",
+          "scope": "This is the affirmative form of the unnumbered v1 question on page 5. The formulation admits distinct systems and destruction channels, and concerns CPTP fixed points within the full space of linear maps.",
+          "source_statement": "The unnumbered question in Open directions on page 5 asks whether the destruction-covariant channels are the fixed points of an idempotent superchannel."
+        },
+        "dependencies": "The frozen Lean target uses only Mathlib. Matrix-unit transport realizes tensor extensions, and positive semidefiniteness after identity extension defines complete positivity. The separate proof candidate cites a fixed TrureTuring revision.",
+        "domains": "Input and output are independently positive finite-dimensional complex systems. Auxiliary matrix-map spaces may have distinct input and output dimensions.",
+        "evidence": {
+          "audit_sha256": "7fa757a9840141710d045566959faff9119ee476f4cdd404d83ed87f0730d443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "229d2b32eb7e795e7afd5d5afbe831dafc8a0c1a1188c64c4968a5bc66a9cebf"
+        },
+        "nonvacuity": "Identity destruction is admissible in all positive dimensions. For any admissible pair, replacement by a fixed state on the output is a covariant channel.",
+        "preparer": "site-publication-3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
+        "reviewer": "site-review-DG08zA0Sim98HI1-8lj1dwmEgDrn2GRv6RpLPsIyeKM",
+        "source_sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193",
+        "target_digest": "733eeaad603e581f2979238fb8f2a6f81c182518bb9e9bd3a45136dabb8fde17"
+      },
       "source": {
         "authors": [
           "Goni Yoeli",
@@ -35,7 +59,7 @@
         "revision": "3b8facb43b1821bbf8d59fa13403054c3f49d0fb",
         "sha256": "9b4665223e07c209e8fb6f4695b248537e4ca34a668ccd89f2ebc8ab5bae1193"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "733eeaad603e581f2979238fb8f2a6f81c182518bb9e9bd3a45136dabb8fde17"
     }
   }
